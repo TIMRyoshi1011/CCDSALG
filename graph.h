@@ -1,3 +1,15 @@
+/*
+GROUP-30
+
+	CONTRIBUTERS:
+		Programmers:
+			-Enzo Campo
+			-Jack Morgan
+			-Marcus Timothy
+		Testers:
+			-Jack Morgan
+			-Marcus Timothy
+*/
 #ifndef GRAPH_H
 #define GRAPH_H
 
