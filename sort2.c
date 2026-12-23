@@ -1,5 +1,3 @@
-// Author: Marcus Timothy V. Ramos
-// Author: Keann Colin T. Lusong
 #include "sort.h"
 
 /*  function to calculate the polar angle using atan2

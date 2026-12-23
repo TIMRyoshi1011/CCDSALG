@@ -1,4 +1,3 @@
-// Author: Marcus Timothy V. Ramos
 #include "graham_scan1.c" 
 
 typedef char String[21];

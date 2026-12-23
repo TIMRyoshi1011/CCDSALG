@@ -1,4 +1,3 @@
-// Author: Marcus Timothy V. Ramos
 #include "sort2.c"
 #include "stack.c"
 #include <time.h>

@@ -1,4 +1,3 @@
-// Author: Marcus Timothy V. Ramos
 #include "stack.h"
 
 /*  create stack function

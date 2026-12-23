@@ -1,4 +1,3 @@
-// Author: Marcus Timothy V. Ramos
 #include <stdio.h>
 #include <stdlib.h>
 
