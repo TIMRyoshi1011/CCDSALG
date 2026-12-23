@@ -2,10 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "traversal.h"
-#include "graph.c"                              //<-------------- changed to include graph.c
-
-// Helper: compare neighbor labels for qsort
-//static const Graph *g_qsort_ctx = NULL;       //<-------------- to remove (already defined in graph.c)
+#include "graph.c"
 
 /* Helper for qsort: compare neighbor labels for sorting
  * @param *a - Pointer to the first vertex index.
@@ -18,7 +15,8 @@ static int cmp_neighbor_label(const void *a, const void *b) {
 }
 
 /* Output File #5: BFS traversal with lexicographical order
- * This function creates the text file containing the breadth-first search (BFS) traversal sequence
+ * This function performs a breadth-first search (BFS) traversal starting from the given vertex index
+ * and creates the text file containing the breadth-first search (BFS) traversal sequence
  * @param *filename - The name of the output file.
  * @param *g - Pointer to the graph structure.
  * @param startIdx - Index of the starting vertex for BFS traversal.
