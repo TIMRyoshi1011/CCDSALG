@@ -1,22 +1,18 @@
+/*
+GROUP-30
+
+	CONTRIBUTERS:
+		Programmers:
+			-Enzo Campo
+		Testers:
+			-Jack Morgan
+			-Marcus Timothy
+*/
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "graph.c"                                          //<-------------- changed to include graph.c
-
-// Helper: compare vertex labels for qsort
-//static const Graph *g_qsort_ctx = NULL;
-// static int cmp_vertex_label(const void *a, const void *b) {
-//     int ia = *(const int *)a, ib = *(const int *)b;
-//     return strcmp(g_qsort_ctx->vertices[ia].label, g_qsort_ctx->vertices[ib].label);
-// }
-// Helper: compare edge tuples (by start, then end label)               //<-------------- to remove (all commented here are already defined in graph.c)
-// typedef struct { int u, v; } EdgeTuple;
-// static int cmp_edge_tuple(const void *a, const void *b) {
-//     const EdgeTuple *ea = (const EdgeTuple *)a, *eb = (const EdgeTuple *)b;
-//     int c = strcmp(g_qsort_ctx->vertices[ea->u].label, g_qsort_ctx->vertices[eb->u].label);
-//     if (c != 0) return c;
-//     return strcmp(g_qsort_ctx->vertices[ea->v].label, g_qsort_ctx->vertices[eb->v].label);
-// }
+#include "graph.c"
 
 /* This function checks if edge (label1, label2) exists in G (undirected)
  * @param *G - Pointer to the graph structure.
@@ -126,7 +122,7 @@ int main() {
     if (all_vertices_in_G && all_edges_in_G) {
         fprintf(fp, "%s is a subgraph of %s.\n", nameH, nameG);
     } else {
-        fprintf(fp, "%s is a not subgraph of %s.\n", nameH, nameG);
+        fprintf(fp, "%s is not a subgraph of %s.\n", nameH, nameG);
     }
     fclose(fp);
     FreeGraph(&G);

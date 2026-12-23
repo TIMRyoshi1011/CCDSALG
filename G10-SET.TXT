@@ -1,0 +1,2 @@
+V(G10)={Akiyama,Hirasawa,Hitori,Ijichi,Ikuyo,Kikuri,Kotobuki,Nakano,Tainaka,Yamada}
+E(G10)={(Akiyama,Hirasawa),(Akiyama,Kotobuki),(Akiyama,Tainaka),(Akiyama,Yamada),(Hirasawa,Hitori),(Hitori,Ijichi),(Hitori,Ikuyo),(Hitori,Kikuri),(Hitori,Yamada),(Ijichi,Yamada),(Ikuyo,Yamada),(Kikuri,Kotobuki),(Kikuri,Nakano),(Kikuri,Yamada),(Nakano,Yamada)}
