@@ -1,16 +1,3 @@
-/*
-GROUP-30
-
-	CONTRIBUTERS:
-		Programmers:
-			-Enzo Campo
-			-Jack Morgan
-			-Marcus Timothy
-		Testers:
-			-Jack Morgan
-			-Marcus Timothy
-*/
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -156,12 +143,24 @@ static int cmp_edge_tuple(const void *a, const void *b) {
 void ProduceOutputFile1(const char *filename, const Graph *g) {
     FILE *fp = fopen(filename, "w");
     if (!fp) return;
+    
+    // Extract graph name from filename (e.g., "A-SET.TXT" -> "A")
+    char graphName[32];
+    const char *dash = strstr(filename, "-SET");
+    if (dash) {
+        int len = dash - filename;
+        strncpy(graphName, filename, len);
+        graphName[len] = '\0';
+    } else {
+        strcpy(graphName, "G"); // fallback
+    }
+    
     // Vertices sorted by label
     int idx[MAX_VERTICES];
     for (int i = 0; i < g->numVertices; ++i) idx[i] = i;
     g_qsort_ctx = g;
     qsort(idx, g->numVertices, sizeof(int), cmp_vertex_label);
-    fprintf(fp, "V(G)={");
+    fprintf(fp, "V(%s)={", graphName);
     for (int i = 0; i < g->numVertices; ++i) {
         fprintf(fp, "%s", g->vertices[idx[i]].label);
         if (i < g->numVertices - 1) fprintf(fp, ",");
@@ -184,7 +183,7 @@ void ProduceOutputFile1(const char *filename, const Graph *g) {
     }
     g_qsort_ctx = g;
     qsort(edges, edgeCount, sizeof(EdgeTuple), cmp_edge_tuple);
-    fprintf(fp, "E(G)={");
+    fprintf(fp, "E(%s)={", graphName);
     for (int i = 0; i < edgeCount; ++i) {
         fprintf(fp, "(%s,%s)", g->vertices[edges[i].u].label, g->vertices[edges[i].v].label);
         if (i < edgeCount - 1) fprintf(fp, ",");

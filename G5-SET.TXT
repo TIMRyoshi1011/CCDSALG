@@ -1,2 +1,0 @@
-V(G)={Hitori,Ijichi,Ikuyo,Kikuri,Yamada}
-E(G)={(Hitori,Ijichi),(Hitori,Ikuyo),(Hitori,Kikuri),(Hitori,Yamada),(Ijichi,Yamada),(Ikuyo,Yamada),(Kikuri,Yamada)}
