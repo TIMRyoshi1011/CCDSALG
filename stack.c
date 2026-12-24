@@ -1,4 +1,4 @@
-// Author: Marcus Timothy V. Ramos
+// Author: M***** T****** V. R****
 #include "stack.h"
 
 /*  create stack function

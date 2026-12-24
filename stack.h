@@ -1,4 +1,4 @@
-// Author: Marcus Timothy V. Ramos
+// Author: M***** T****** V. R****
 #include <stdio.h>
 #include <stdlib.h>
 

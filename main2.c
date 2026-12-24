@@ -1,4 +1,4 @@
-// Author: Marcus Timothy V. Ramos
+// Author: M***** T****** V. R****
 #include "graham_scan2.c" 
 
 typedef char String[21];

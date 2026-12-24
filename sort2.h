@@ -1,5 +1,5 @@
-// Author: Marcus Timothy V. Ramos
-// Author: Keann Colin T. Lusong
+// Author: M***** T****** V. R****
+// Author: K**** C**** T. L*****
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>

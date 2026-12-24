@@ -1,5 +1,5 @@
-// Author: Marcus Timothy V. Ramos
-// Author: Byron David C. Hung
+// Author: M***** T****** V. R****
+// Author: B**** D**** C. H***
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>

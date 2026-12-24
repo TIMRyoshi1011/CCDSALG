@@ -1,4 +1,4 @@
-// Author: Marcus Timothy V. Ramos
+// Author: M***** T****** V. R****
 #include "sort2.c"
 #include "stack.c"
 #include <time.h>
