@@ -1,16 +1,3 @@
-/*
-GROUP-30
-
-	CONTRIBUTERS:
-		Programmers:
-			-Enzo Campo
-			-Jack Morgan
-			-Marcus Timothy
-		Testers:
-			-Jack Morgan
-			-Marcus Timothy
-*/
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
