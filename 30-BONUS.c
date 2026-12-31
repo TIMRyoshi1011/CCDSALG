@@ -1,24 +1,29 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "graph.h"
+#include "graph.c"                                          //<-------------- changed to include graph.c
 
 // Helper: compare vertex labels for qsort
-static const Graph *g_qsort_ctx = NULL;
-static int cmp_vertex_label(const void *a, const void *b) {
-    int ia = *(const int *)a, ib = *(const int *)b;
-    return strcmp(g_qsort_ctx->vertices[ia].label, g_qsort_ctx->vertices[ib].label);
-}
-// Helper: compare edge tuples (by start, then end label)
-typedef struct { int u, v; } EdgeTuple;
-static int cmp_edge_tuple(const void *a, const void *b) {
-    const EdgeTuple *ea = (const EdgeTuple *)a, *eb = (const EdgeTuple *)b;
-    int c = strcmp(g_qsort_ctx->vertices[ea->u].label, g_qsort_ctx->vertices[eb->u].label);
-    if (c != 0) return c;
-    return strcmp(g_qsort_ctx->vertices[ea->v].label, g_qsort_ctx->vertices[eb->v].label);
-}
+//static const Graph *g_qsort_ctx = NULL;
+// static int cmp_vertex_label(const void *a, const void *b) {
+//     int ia = *(const int *)a, ib = *(const int *)b;
+//     return strcmp(g_qsort_ctx->vertices[ia].label, g_qsort_ctx->vertices[ib].label);
+// }
+// Helper: compare edge tuples (by start, then end label)               //<-------------- to remove (all commented here are already defined in graph.c)
+// typedef struct { int u, v; } EdgeTuple;
+// static int cmp_edge_tuple(const void *a, const void *b) {
+//     const EdgeTuple *ea = (const EdgeTuple *)a, *eb = (const EdgeTuple *)b;
+//     int c = strcmp(g_qsort_ctx->vertices[ea->u].label, g_qsort_ctx->vertices[eb->u].label);
+//     if (c != 0) return c;
+//     return strcmp(g_qsort_ctx->vertices[ea->v].label, g_qsort_ctx->vertices[eb->v].label);
+// }
 
-// Check if edge (label1, label2) exists in G (undirected)
+/* This function checks if edge (label1, label2) exists in G (undirected)
+ * @param *G - Pointer to the graph structure.
+ * @param *label1 - The label of the first vertex.
+ * @param *label2 - The label of the second vertex.
+ * @return 1 if edge exists, 0 otherwise.
+*/
 int edge_exists(const Graph *G, const char *label1, const char *label2) {
     int idx1 = FindVertexIndex(G, label1);
     int idx2 = FindVertexIndex(G, label2);
@@ -42,15 +47,17 @@ int main() {
     printf("Input first graph filename: ");
     if (!fgets(fileG, sizeof(fileG), stdin)) return 1;
     fileG[strcspn(fileG, "\r\n")] = 0;
-    printf("Input second graph filename: ");
-    if (!fgets(fileH, sizeof(fileH), stdin)) return 1;
-    fileH[strcspn(fileH, "\r\n")] = 0;
 
     Graph G, H;
     if (!ReadInputFile(fileG, &G)) {
         printf("File %s not found.\n", fileG);
         return 0;
     }
+
+    printf("Input second graph filename: ");
+    if (!fgets(fileH, sizeof(fileH), stdin)) return 1;
+    fileH[strcspn(fileH, "\r\n")] = 0;
+
     if (!ReadInputFile(fileH, &H)) {
         printf("File %s not found.\n", fileH);
         FreeGraph(&G);
